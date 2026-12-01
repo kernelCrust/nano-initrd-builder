@@ -52,12 +52,12 @@ $(ROOTFS):
 	@mkdir -pv $(ROOTFS)
 	@echo '<-- ($@)'
 
-clean: #ram.umount
-	@rm -vr $(WORKDIR)
+# # # # # # # # # # # # # # # # # # # # # # # #
+clean:
+	@rm -fvr $(WORKDIR)
 	@echo '<-- ($@)'
-ram.umount:
-	@sudo umount $(ROOTFS) || true
 
+# # # # # # # # # # # # # # # # # # # # # # # #
 kvm kvm.shell kvm.ttyS0 kvm.nvme kvm.ahci kvm.normal kvm.alt_live kvm.label kvm.normal.label kvm.normal.uuid:
 	@scripts/kvm-runner.sh $@
 

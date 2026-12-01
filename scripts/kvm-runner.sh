@@ -1,8 +1,11 @@
 #!/bin/sh
 set -euo pipefail
 
-COMMON_ARG="-m 2G -kernel /boot/vmlinuz-6.12.107+deb13-amd64 \
--initrd $INITRD_IMG -net nic -net user"
+COMMON_ARG="-m 16G -kernel /boot/vmlinuz-6.12.107+deb13-amd64 \
+-initrd $INITRD_IMG -net nic -net user \
+"
+#-device virtio-vga-gl \
+#-display gtk,gl=on"
 
 VIRTIO_SCSI="-device virtio-scsi-pci -device scsi-hd,drive=hd0 \
 -drive file=$DISK_IMG,format=raw,if=none,id=hd0"
