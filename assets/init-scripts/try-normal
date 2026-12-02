@@ -15,7 +15,7 @@ mkdir -p /new_root
 if check_err mount -o ro $dev /new_root; then
 	msg_ok '/new_root'
 	msg_info 'preparing to switch ..'
-	exec env -i /init-scripts/switch-root
+	exec env -i /init-scripts/switch-root "$next_init"
 fi
 
 # # # # # # # # # # # # # #

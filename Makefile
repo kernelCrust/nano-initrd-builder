@@ -18,7 +18,7 @@ all: $(INITRD_IMG)
 	@echo '<-- ($@)'
 
 $(INITRD_IMG): initrd-content
-	@cd $(ROOTFS) && find . | cpio -o -V -H newc --owner=0:0 | gzip -9 > $(INITRD_IMG)
+	@cd $(ROOTFS) && find . | cpio -o -V -H newc --owner=0:0 | pigz -6 > $(INITRD_IMG)
 	@echo '<-- ($@)'
 
 initrd-content: init-scripts reinstall-busybox reinstall-modules

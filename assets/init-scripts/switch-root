@@ -1,6 +1,8 @@
 #!/bin/sh
 
 
+next_init=$1
+NEXT_INIT=${next_init:-/sbin/init}
 # # # # # # # # # # # # # #
 # minimal environment
 export LANG=C
@@ -13,4 +15,4 @@ echo '<------------------------------------------>' >&2
 echo '' >&2
 # # # # # # # # # # # # # #
 #       SWITCH!!!
-exec switch_root /new_root /sbin/init
+exec switch_root /new_root "$NEXT_INIT"

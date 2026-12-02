@@ -42,7 +42,7 @@ if [ -n "$dev" ]; then
 						if check_err mount --move /mnt/media /new_root/lib/live/media; then
 							msg_ok '6: move /mnt/media'
 							msg_info 'preparing to switch ..'
-							exec env -i /init-scripts/switch-root
+							exec env -i /init-scripts/switch-root "$next_init"
 						fi
 					fi
 				fi
