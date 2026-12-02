@@ -4,8 +4,8 @@
 # root=none			- unshare container shell
 # root=				- loading into shell
 # root=/dev/sda1	- device with rootfs
-# live=				- default squash /live/filesystem.squashfs
-# live=/alt/sys.sqsh- explicite squash /alt/sys.sqsh
+# live=				- default squashfs /live/filesystem.squashfs
+# live=/alt/sys.sqfs- explicite squash /alt/sys.sqfs
 #
 # next_init=/opt/init- exact init path for switch_root (default is /sbin/init)
 # # # # # # # # # # # # # #

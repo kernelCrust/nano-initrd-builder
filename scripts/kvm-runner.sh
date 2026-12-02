@@ -33,11 +33,11 @@ case "$1" in
 			;;
     kvm.label) 
 			STORAGE="$VIRTIO_SCSI"
-			APPEND='root=LABEL=testLBL live=/live/sys.sqsh'
+			APPEND='root=LABEL=testLBL live=/live/sys.sqfs'
 			;;
     kvm) 
 			STORAGE="$VIRTIO_SCSI"
-			APPEND='wait=11 console=ttyS0 root=/dev/sda live=/live/sys.sqsh'
+			APPEND='wait=11 console=ttyS0 root=/dev/sda live=/live/sys.sqfs'
 			;;
     kvm.shell) 
 			STORAGE="$VIRTIO_SCSI"
