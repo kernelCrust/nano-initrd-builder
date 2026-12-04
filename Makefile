@@ -14,7 +14,7 @@ MODULES_LIST=$(shell cat assets/modules.list)
 dev:
 	@vim Makefile
 # # # # # # # # # # # # # # # # # # # # # # # #
-all: $(INITRD_IMG)
+all: clean $(INITRD_IMG)
 	@echo '<-- ($@)'
 
 $(INITRD_IMG): initrd-content
@@ -22,6 +22,7 @@ $(INITRD_IMG): initrd-content
 	@echo '<-- ($@)'
 
 initrd-content: init-scripts reinstall-busybox reinstall-modules
+	@cp -frv assets/rootfs-overlay/. $(ROOTFS)/
 	@echo '<-- ($@)'
 
 reinstall-busybox: $(ROOTFS) $(BUSYBOX)
@@ -58,7 +59,7 @@ clean:
 	@echo '<-- ($@)'
 
 # # # # # # # # # # # # # # # # # # # # # # # #
-kvm kvm.shell kvm.ttyS0 kvm.nvme kvm.ahci kvm.normal kvm.alt_live kvm.label kvm.normal.label kvm.normal.uuid:
+kvm kvm.shell kvm.ttyS0 kvm.nvme kvm.ahci kvm.normal kvm.alt_live kvm.label kvm.normal.label kvm.normal.uuid microvm:
 	@scripts/kvm-runner.sh $@
 
 # # # # # # # # # # # # # # # # # # # # # # # #

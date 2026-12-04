@@ -55,8 +55,20 @@ case "$1" in
 			STORAGE="$NVME"
 			APPEND='root=/dev/nvme0n1 live'
 			;;
+    microvm) 
+			RUNNER=qemu-system-x86_64-microvm
+			EXTRA_ARG="-M microvm,rtc=on \
+				-bios /usr/share/qemu/qboot.rom \
+				-nodefaults -no-user-config \
+				-display none -serial mon:stdio \
+				"
+			APPEND='console=ttyS0'
+			set -x
+			exec $RUNNER $COMMON_ARG $EXTRA_ARG -append "$APPEND"
+			;;
     *)  return 1 ;;
 esac
 
+set -x
 kvm $COMMON_ARG $STORAGE -append "$APPEND"
 
