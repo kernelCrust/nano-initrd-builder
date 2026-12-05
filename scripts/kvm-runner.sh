@@ -38,6 +38,7 @@ case "$1" in
     kvm) 
 			STORAGE="$VIRTIO_SCSI"
 			APPEND='wait=11 console=ttyS0 root=/dev/sda live=/live/sys.sqfs'
+			APPEND='console=ttyS0'
 			;;
     kvm.shell) 
 			STORAGE="$VIRTIO_SCSI"

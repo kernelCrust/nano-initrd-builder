@@ -1,0 +1,8 @@
+#!/bin/sh
+
+IFACE="${1:-eth0}"
+HOOK="$(readlink -f -- "$0").d/hook"
+
+udhcpc -i "$IFACE" -s "$HOOK" -t 5 -T 2 -n -q || exit 1
+
+ip -4 addr show "$IFACE"

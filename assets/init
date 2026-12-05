@@ -41,6 +41,10 @@ if [ "$root" != 'none' ]; then
 fi
 
 # # # # # # # # # # # # # #
+# LOOPBACK
+ip link set lo up
+
+# # # # # # # # # # # # # #
 # switch root
 if [ -n "$root" ]; then
 	dev=$(/init-scripts/wait-dev $root)
