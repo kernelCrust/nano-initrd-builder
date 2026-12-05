@@ -18,11 +18,18 @@ all: clean $(INITRD_IMG)
 	@echo '<-- ($@)'
 
 $(INITRD_IMG): initrd-content
-	@cd $(ROOTFS) && find . | cpio -o -V -H newc --owner=0:0 | pigz -6 > $(INITRD_IMG)
+	@#cd $(ROOTFS) && find . | cpio -o -V -H newc --owner=0:0 | pigz -9 > $(INITRD_IMG)
+	@#cd $(ROOTFS) && find . | cpio -o -V -H newc --owner=0:0 | xz -T0 -6 --check=crc32 > $(INITRD_IMG)
+	@cd $(ROOTFS) && find . | cpio -o -V -H newc --owner=0:0 | zstd -T0 -19 > $(INITRD_IMG)
 	@echo '<-- ($@)'
 
-initrd-content: init-scripts reinstall-busybox reinstall-modules
+initrd-content: lib-link init-scripts reinstall-busybox reinstall-modules
 	@cp -frv assets/rootfs-overlay/. $(ROOTFS)/
+	@echo '<-- ($@)'
+
+lib-link: $(ROOTFS)
+	@mkdir -pv $(ROOTFS)/usr/lib
+	@cd $(ROOTFS) && ln -srfv ./usr/lib 
 	@echo '<-- ($@)'
 
 reinstall-busybox: $(ROOTFS) $(BUSYBOX)
@@ -38,6 +45,9 @@ reinstall-modules: $(ROOTFS) reinstall-busybox
 	@mkdir -pv $(MODULES)
 	@echo '--> ($@) install..'
 	@cd $(SOURCE_MODULES) && cp -v --parents -t $(MODULES) $(MODULES_LIST)
+	@#find "$(ROOTFS)/lib/modules" -type f -name '*.ko.xz'  -exec xz -d {} +
+	@#find "$(ROOTFS)/lib/modules" -type f -name '*.ko.zst' -exec zstd -d --rm {} +
+	@#find "$(ROOTFS)/lib/modules" -type f -name '*.ko.gz'  -exec gzip -d {} +
 	@cd $(ROOTFS)/ && ./bin/depmod -b . $(KERNEL_VER)
 	@echo '<-- ($@)'
 

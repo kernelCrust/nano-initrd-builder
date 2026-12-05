@@ -1,7 +1,17 @@
 #!/bin/sh
 
 
-modprobe crc32c_generic	# Core software checksum engine for EXT4
+MOD_DIR="/lib/modules/$(uname -r)"
+if [ -d "$MOD_DIR" ]; then
+	find "$MOD_DIR" -type f -name '*.ko*' | \
+		sed 's|.*/||; s|\.ko.*||; s|crc32c-intel||' | xargs -r modprobe -a
+fi
+
+exit
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+# OBSOLETE
 modprobe virtio_blk		# Core VirtIO-Block controller driver
 modprobe virtio_scsi	# Advanced VirtIO-SCSI controller driver
 modprobe nvme			# PCIe Non-Volatile Memory Express driver
@@ -21,3 +31,7 @@ modprobe loop			# Disk images as virtual block dev
 modprobe sr_mod			# optical CD-ROM (SCSI/SATA/IDE)
 modprobe isofs			# ISO 9660 FS
 modprobe ata_piix		# legacy IDE/SATA for Intel PIIX/ICH
+
+modprobe crc32c-intel	#
+modprobe crc32c_generic	# Core software checksum engine for EXT4
+exit

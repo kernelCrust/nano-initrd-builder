@@ -41,7 +41,7 @@ case "$1" in
 			;;
     kvm.shell) 
 			STORAGE="$VIRTIO_SCSI"
-			APPEND=''
+			APPEND='console=ttyS0'
 			;;
     kvm.ttyS0) 
 			STORAGE="$VIRTIO_SCSI"
