@@ -46,3 +46,9 @@ virtio_net
 e1000
 e1000e
 r8169
+
+##################
+# SAMSUNG NetBook
+# ethernet
+sky2
+
