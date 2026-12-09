@@ -4,6 +4,7 @@ ifeq ($(DEBUG),1)
 else
 	log = >/dev/null
 endif
+# # # # # # # # # # # # # # # # # # # # # # # #
 
 export
 -include .ENV
@@ -24,6 +25,7 @@ all: clean $(INITRD_IMG)
 $(INITRD_IMG): initrd-content
 	@cd $(ROOTFS) && find . | cpio -o -V -H newc --owner=0:0 | \
 		zstd -T0 -19 > $(INITRD_IMG)
+		@#zstd -T0 -19 > $(INITRD_IMG)
 		@#pigz -9 > $(INITRD_IMG)
 		@#xz -T0 -6 --check=crc32 > $(INITRD_IMG)
 	@$(log) echo '<-- ($@)'
@@ -53,7 +55,9 @@ reinstall-modules: $(ROOTFS) reinstall-busybox
 	@$(log) rm -vrf $(MODULES_ROOT)
 	@$(log) echo '--> ($@) install..'
 	@./scripts/mod2deps.sh < $(MOD_LIST) | xargs -r $(log) cp -v --parents -t $(ROOTFS)
-	@find "$(ROOTFS)/lib/modules" -type f -name '*.ko.xz' -exec xz -d {} +
+	@find "$(ROOTFS)/lib/modules" -type f -name '*.ko.xz'  -exec xz -d {} +
+	@find "$(ROOTFS)/lib/modules" -type f -name '*.ko.zst' -exec zstd -d --rm {} +
+	@find "$(ROOTFS)/lib/modules" -type f -name '*.ko.gz'  -exec gzip -d {} +
 	@find "$(ROOTFS)/lib/modules" -type f -name '*.ko' -exec strip --strip-unneeded {} +
 	@cd $(ROOTFS)/ && ./bin/depmod -b . $(KERNEL_VER)
 	@$(log) echo '<-- ($@)'

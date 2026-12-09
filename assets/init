@@ -26,8 +26,10 @@ mkdir -p							/dev/pts
 mount -t devpts			devpts		/dev/pts	-o noexec,nosuid,gid=5,mode=0620
 
 # # # # # # # # # # # # # #
+# MAIN Init Begining
 export bootlog=/boot.log
 . /init-scripts/logger-lib
+msg_ok 'MAIN Init -->'
 
 # # # # # # # # # # # # # #
 # parse root

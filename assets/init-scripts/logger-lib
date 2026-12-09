@@ -1,19 +1,29 @@
 #!/bin/sh
 
 
+
 msg_info() {
-	printf '[\033[34m    INFO    \033[0m] %s\n' "$*" >&2
-	printf '[I] %s\n' "$*" >>"$bootlog"
+	read -r up _ < /proc/uptime
+	printf '[%8s \033[34mINF\033[0m] %s\n' \
+		"$up" "$*" >&2
+	printf '[%s I] %s\n' \
+		"$up" "$*" >>"$bootlog"
 }
 
 msg_ok() {
-	printf '[\033[32m      OK    \033[0m] %s\n' "$*" >&2
-	printf '[+] %s\n' "$*" >>"$bootlog"
+	read -r up _ < /proc/uptime
+	printf '[%8s \033[32mOK \033[0m] %s\n' \
+		"$up" "$*" >&2
+	printf '[%s +] %s\n' \
+		"$up" "$*" >>"$bootlog"
 }
 
 msg_err() {
-	printf '[\033[31m     ERR    \033[0m] %s\n' "$*" >&2
-	printf '[E] %s\n' "$*" >>"$bootlog"
+	read -r up _ < /proc/uptime
+	printf '[%8s \033[31mERR\033[0m] %s\n' \
+		"$up" "$*" >&2
+	printf '[%s E] %s\n' \
+		"$up" "$*" >>"$bootlog"
 }
 
 # # # # # # # # # # # # # #

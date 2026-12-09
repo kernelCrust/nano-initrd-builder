@@ -1,7 +1,8 @@
 #!/bin/sh
 set -euo pipefail
 
-COMMON_ARG="-m 16G -kernel /boot/vmlinuz-6.12.107+deb13-amd64 \
+COMMON_ARG="-m 2G -cpu core2duo -smp 2 \
+-kernel /boot/vmlinuz-6.12.107+deb13-amd64 \
 -initrd $INITRD_IMG -net nic -net user \
 "
 #-device virtio-vga-gl \
